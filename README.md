@@ -1,2 +1,2 @@
-# vanguard
+# Vanguard
 "Pest Vanguard pest control website"
