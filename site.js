@@ -1,0 +1,57 @@
+(function () {
+  // Mobile menu
+  var mb = document.querySelector('.menu-btn');
+  var mn = document.getElementById('mnav');
+  if (mb && mn) {
+    mb.addEventListener('click', function () {
+      var open = mn.classList.toggle('open');
+      mb.setAttribute('aria-expanded', String(open));
+    });
+    mn.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') {
+        mn.classList.remove('open');
+        mb.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mn.classList.contains('open')) {
+        mn.classList.remove('open');
+        mb.setAttribute('aria-expanded', 'false');
+        mb.focus();
+      }
+    });
+  }
+
+  // Pest identification filter (works with ?q= from the header search)
+  var pq = document.getElementById('pidq');
+  if (!pq) return;
+  var cards = [].slice.call(document.querySelectorAll('.pid-card'));
+  var cnt = document.getElementById('pidcount');
+  var empty = document.getElementById('pidempty');
+
+  function run() {
+    var toks = pq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var n = 0;
+    cards.forEach(function (c) {
+      var hay = (c.textContent + ' ' + c.getAttribute('data-k')).toLowerCase();
+      var words = hay.split(/[^a-z0-9]+/);
+      var hit = toks.every(function (t) {
+        return words.some(function (w) { return w.indexOf(t) === 0; });
+      });
+      c.hidden = !hit;
+      if (hit) n++;
+    });
+    cnt.textContent = n + ' of ' + cards.length + ' pests shown';
+    empty.hidden = n > 0;
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var q = params.get('q');
+  if (q) {
+    pq.value = q;
+    var hq = document.getElementById('hq');
+    if (hq) hq.value = q;
+  }
+  pq.addEventListener('input', run);
+  run();
+})();
