@@ -1,4 +1,16 @@
 (function () {
+  // Call tracking: every tel: link pushes a call_click event to the data layer (for Google Ads conversions in GTM)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (!a) return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'call_click',
+      call_location: a.className || 'tel_link',
+      page_path: window.location.pathname
+    });
+  });
+
   // Mobile menu
   var mb = document.querySelector('.menu-btn');
   var mn = document.getElementById('mnav');
