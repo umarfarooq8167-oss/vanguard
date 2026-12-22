@@ -104,3 +104,24 @@
   window.addEventListener('hashchange', go);
   go();
 })();
+
+// Front page pest photos: arrow buttons (swiping is built in)
+(function () {
+  var box = document.getElementById('slices');
+  if (!box) return;
+  var btns = [].slice.call(document.querySelectorAll('.swipe-nav button'));
+  function step() { var a = box.children; return a[1].offsetLeft - a[0].offsetLeft; }
+  function state() {
+    btns[0].disabled = box.scrollLeft < 4;
+    btns[1].disabled = box.scrollLeft > box.scrollWidth - box.clientWidth - 4;
+  }
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var calm = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+      box.scrollBy({ left: Number(b.getAttribute('data-dir')) * step() * 2, behavior: calm ? 'auto' : 'smooth' });
+    });
+  });
+  box.addEventListener('scroll', state, { passive: true });
+  window.addEventListener('resize', state);
+  state();
+})();

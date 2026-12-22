@@ -283,15 +283,11 @@ html{scroll-padding-top:190px}
   .p-home .hgrid .card{grid-column:auto;grid-row:auto}
   .p-home .hero p{font-size:1.1rem;margin:14px 0 22px}
   .p-home .hero h1{font-size:clamp(2.7rem,12.4vw,4.2rem)}
-  .slices{height:190px;margin:0 -60px;padding:0}
   .p-home .row{grid-template-columns:96px 1fr;gap:2px 16px;align-items:start;padding:18px 0}
   .p-home .row img{width:96px;height:96px;grid-row:1/4}
   .p-home .row h3{font-size:1.7rem}
 }
 @media (max-width:560px){
-  .slices a:nth-child(n+4){display:none}
-  .slices a:first-child span{left:56px}
-  .slices a:nth-child(3) span{right:44px}
   .p-home .acts{margin-right:20px}
   .p-home .hero .acts .btn{flex:1;padding:14px 10px;white-space:nowrap}
   .p-home .badges{grid-template-columns:1fr 1fr;gap:14px 0!important}
@@ -326,6 +322,27 @@ html{scroll-padding-top:190px}
 .regend{border-top:2px solid var(--ink);padding-top:24px;margin:0;max-width:none}
 @media (max-width:560px){.subs{grid-template-columns:1fr 1fr;gap:8px;padding-bottom:28px}.subs li{font-size:.98rem;min-height:48px;padding:6px}.region summary{flex-wrap:wrap;gap:2px 12px;position:relative;padding-right:34px}.region summary h2{width:100%}.region summary::after{position:absolute;right:4px;top:50%;transform:translateY(-50%)}}
 
-/* six photo slices on the front page */
-@media (min-width:861px){.slices{gap:5px;padding:0 33px;margin-right:-24px}.slices span{font-size:.93rem;letter-spacing:-.005em}}
-@media (min-width:861px) and (max-width:1100px){.slices a:nth-child(n+5){display:none}.hnav .call-pill{display:none}}
+@media (min-width:861px) and (max-width:1100px){.hnav .call-pill{display:none}}
+
+/* swipeable pest photos */
+.p-home .hgrid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.swipe{min-width:0}
+.slices{height:220px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding:0 34px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.slices::-webkit-scrollbar{display:none}
+.slices a{flex:0 0 124px;scroll-snap-align:start}
+.slices img{top:-6%;height:112%}
+.swipe-nav{display:flex;align-items:center;gap:10px;margin-top:14px;padding-left:8px;color:#D3DAE8}
+.swipe-nav span{margin-right:auto}
+.swipe-nav button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:2px solid #fff;border-radius:6px;background:none;color:#fff;cursor:pointer}
+.swipe-nav button:hover{background:#fff;color:var(--ink)}
+.swipe-nav button:disabled{opacity:.35;cursor:default;background:none;color:#fff}
+.swipe-nav button:focus-visible{outline-color:#fff}
+.swipe-nav svg{width:20px;height:20px}
+@media (min-width:861px){.swipe-nav{padding-left:0}}
+@media (max-width:860px){
+  .p-home .hgrid{grid-template-columns:minmax(0,1fr)}
+  .p-home .hero h1{font-size:clamp(2.4rem,11.6vw,4.2rem);text-wrap:balance}
+  .slices{height:190px;margin:0 -22px;padding:0 48px;scroll-padding:0 48px}
+  .slices a{flex-basis:clamp(124px,36vw,190px)}
+  .swipe-nav{padding-left:0}
+}
