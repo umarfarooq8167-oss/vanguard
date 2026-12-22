@@ -346,3 +346,9 @@ html{scroll-padding-top:190px}
   .slices a{flex-basis:clamp(124px,36vw,190px)}
   .swipe-nav{padding-left:0}
 }
+
+/* send by text */
+.sms-btn{background:#fff;color:var(--ink);border-color:var(--ink);box-shadow:none}
+.sms-btn:hover{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:none}
+.card .sms-note,.sms-note{margin:0;font-size:.95rem;color:var(--ink);font-weight:600}
+.p-home .hero .card p.sms-note{margin:0;font-size:.95rem;color:var(--ink)}

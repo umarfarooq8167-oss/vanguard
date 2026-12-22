@@ -33,7 +33,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "PestVanguard", "url": "https://pestvanguard.com.au/", "logo": "https://pestvanguard.com.au/logo.png", "telephone": "+61410998932", "email": "info@pestvanguard.com.au", "areaServed": {"@type": "Place", "name": "Melbourne, Victoria"}, "openingHours": "Mo-Su 00:00-24:00", "priceRange": "$$"}</script>
 </head>
 <body class="p-home">
@@ -78,7 +78,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <div class="card" id="quote">
 <h2>Get your free quote</h2>
 <p class="s">Tell us the problem and we’ll reply with a time that suits you.</p>
-<form action="mailto:info@pestvanguard.com.au" method="post" enctype="text/plain">
+<form action="https://formsubmit.co/info@pestvanguard.com.au" method="POST">
+<input type="hidden" name="_subject" value="New quote request from the website">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://pestvanguard.com.au/thanks.html">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label>Name<input name="name" required autocomplete="name"></label>
 <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
 <label>Suburb<input name="suburb" required></label>
@@ -94,7 +99,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <option>Other / not sure</option>
 </select>
 </label>
-<button class="btn" type="submit">Request my quote</button>
+<label>Message (optional)<textarea name="message" rows="3" placeholder="Tell us what you’ve seen and where"></textarea></label>
+<button class="btn" type="submit">Send by email</button>
+<button class="btn sms-btn" type="button">Send by text</button>
+<p class="sms-note" role="status" hidden>Your messages app should open with your details filled in. Press send to finish. If it didn’t open, text us on 0410 998 932.</p>
 </form>
 </div>
 </div>
@@ -194,6 +202,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </footer>
 <a class="qtab" href="#quote">Free quote</a>
 <a class="orb orb-fixed" href="tel:+61410998932" aria-label="Call PestVanguard now on 0410 998 932"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call</span></a>
-<script src="site.js?v=3" defer></script>
+<script src="site.js?v=4" defer></script>
 </body>
 </html>

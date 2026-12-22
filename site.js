@@ -125,3 +125,23 @@
   window.addEventListener('resize', state);
   state();
 })();
+
+// "Send by text": opens the phone's messages app with the form details filled in
+(function () {
+  document.querySelectorAll('.sms-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.form;
+      if (!f.reportValidity()) return;
+      var names = { name: 'Name', phone: 'Phone', email: 'Email', suburb: 'Suburb', pest: 'Pest', message: 'Message' };
+      var lines = ['Hi PestVanguard, I would like a free quote.'];
+      Object.keys(names).forEach(function (k) {
+        var el = f.elements[k];
+        if (el && el.value && el.value.trim()) lines.push(names[k] + ': ' + el.value.trim());
+      });
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: 'text_click', page_path: window.location.pathname });
+      f.querySelector('.sms-note').hidden = false;
+      window.location.href = 'sms:+61410998932?&body=' + encodeURIComponent(lines.join('\n'));
+    });
+  });
+})();
