@@ -67,3 +67,40 @@
   pq.addEventListener('input', run);
   run();
 })();
+
+// Service areas: suburb finder and region sections
+(function () {
+  var q = document.getElementById('subq');
+  if (!q) return;
+  var regs = [].slice.call(document.querySelectorAll('.region'));
+  var none = document.getElementById('subnone');
+  function rest() {
+    var wide = window.matchMedia('(min-width:861px)').matches;
+    var id = window.location.hash.slice(1);
+    var known = regs.some(function (r) { return r.id === id; });
+    regs.forEach(function (r, i) { r.open = wide || (known ? r.id === id : i === 0); });
+  }
+  function go() {
+    rest();
+    var t = document.getElementById(window.location.hash.slice(1));
+    if (t && regs.indexOf(t) > -1) t.scrollIntoView();
+  }
+  q.addEventListener('input', function () {
+    var v = q.value.trim().toLowerCase(), hits = 0;
+    regs.forEach(function (r) {
+      var n = 0;
+      r.querySelectorAll('li').forEach(function (li) {
+        var ok = !v || (' ' + li.textContent.toLowerCase()).indexOf(' ' + v) > -1;
+        li.hidden = !ok;
+        if (ok) n++;
+      });
+      r.hidden = !n;
+      if (v) r.open = true;
+      hits += n;
+    });
+    none.hidden = hits > 0;
+    if (!v) rest();
+  });
+  window.addEventListener('hashchange', go);
+  go();
+})();
