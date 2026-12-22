@@ -352,3 +352,10 @@ html{scroll-padding-top:190px}
 .sms-btn:hover{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:none}
 .card .sms-note,.sms-note{margin:0;font-size:.95rem;color:var(--ink);font-weight:600}
 .p-home .hero .card p.sms-note{margin:0;font-size:.95rem;color:var(--ink)}
+
+/* form sending state, and 16px fields so iPhones don't zoom in */
+input,select,textarea{font-size:16px}
+.send-note{margin:0;padding:12px 14px;border:2px solid var(--red);border-radius:6px;font-weight:600;font-size:1rem;color:var(--ink);background:#fff}
+.p-home .hero .card p.send-note{margin:0;font-size:1rem;color:var(--ink)}
+.btn[aria-busy=true]{opacity:.75;cursor:progress}
+.site-header .hsearch input{font-size:16px}

@@ -145,3 +145,41 @@
     });
   });
 })();
+
+// "Send by email": sends in the background, and gives up after 15 seconds so nobody is left waiting
+(function () {
+  var forms = [].slice.call(document.querySelectorAll('form[action^="https://formsubmit.co/"]'));
+  forms.forEach(function (f) {
+    var btn = f.querySelector('[type=submit]');
+    var note = f.querySelector('.send-note');
+    var label = btn.textContent;
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (btn.getAttribute('aria-busy') === 'true') return;
+      var data = {};
+      new FormData(f).forEach(function (v, k) { data[k] = v; });
+      delete data._next;
+      var stop = new AbortController();
+      var timer = setTimeout(function () { stop.abort(); }, 15000);
+      note.hidden = true;
+      btn.setAttribute('aria-busy', 'true');
+      btn.textContent = 'Sending…';
+      fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(data),
+        signal: stop.signal
+      }).then(function (r) { return r.json(); }).then(function (r) {
+        if (String(r.success) !== 'true') throw new Error(r.message || 'not sent');
+        window.location.href = 'thanks.html';
+      }).catch(function (err) {
+        console.warn('Quote form:', err && err.message);
+        note.hidden = false;
+      }).then(function () {
+        clearTimeout(timer);
+        btn.removeAttribute('aria-busy');
+        btn.textContent = label;
+      });
+    });
+  });
+})();
