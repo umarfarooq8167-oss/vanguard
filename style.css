@@ -396,3 +396,10 @@ input,select,textarea{font-size:16px}
   .p-home .row{grid-template-columns:132px minmax(200px,.45fr) 1fr 190px}
   .p-home .row b{text-align:right}
 }
+
+/* bee control: photos and video from our jobs */
+.jobs{padding-top:0}
+.jobgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1200px}
+.jobgrid figure{margin:0}
+.jobgrid img,.jobgrid video{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;box-shadow:var(--shadow);background:var(--char)}
+@media (max-width:860px){.jobgrid{grid-template-columns:1fr 1fr;gap:18px}.jobgrid figure:first-child{grid-column:1/-1}}
