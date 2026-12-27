@@ -397,9 +397,14 @@ input,select,textarea{font-size:16px}
   .p-home .row b{text-align:right}
 }
 
-/* bee control: photos and video from our jobs */
+/* bee and possum control: photos and video from our jobs */
 .jobs{padding-top:0}
 .jobgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1200px}
 .jobgrid figure{margin:0}
 .jobgrid img,.jobgrid video{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px;box-shadow:var(--shadow);background:var(--char)}
 @media (max-width:860px){.jobgrid{grid-template-columns:1fr 1fr;gap:18px}.jobgrid figure:first-child{grid-column:1/-1}}
+.jobgrid.mix{grid-template-columns:repeat(6,minmax(0,1fr))}
+.jobgrid.mix figure{grid-column:span 2}
+.jobgrid.mix .wide{grid-column:span 3}
+.jobgrid.mix .wide img{aspect-ratio:3/2}
+@media (max-width:860px){.jobgrid.mix{grid-template-columns:1fr 1fr}.jobgrid.mix figure{grid-column:auto}.jobgrid.mix figure:first-child,.jobgrid.mix .full,.jobgrid.mix .wide{grid-column:1/-1}}
