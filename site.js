@@ -153,6 +153,14 @@
     var btn = f.querySelector('[type=submit]');
     var note = f.querySelector('.send-note');
     var label = btn.textContent;
+    // Owner check: add ?formcheck=1 to the page address to see why a send failed
+    var why = null;
+    if (new URLSearchParams(window.location.search).get('formcheck') === '1') {
+      why = document.createElement('p');
+      why.className = 'send-note';
+      why.hidden = true;
+      note.parentNode.insertBefore(why, note.nextSibling);
+    }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (btn.getAttribute('aria-busy') === 'true') return;
@@ -162,6 +170,7 @@
       var stop = new AbortController();
       var timer = setTimeout(function () { stop.abort(); }, 15000);
       note.hidden = true;
+      if (why) why.hidden = true;
       btn.setAttribute('aria-busy', 'true');
       btn.textContent = 'Sending…';
       fetch(f.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
@@ -174,7 +183,19 @@
         window.location.href = 'thanks.html';
       }).catch(function (err) {
         console.warn('Quote form:', err && err.message);
+        // Backup: a link that opens the visitor's own email app with everything filled in
+        var lines = [];
+        ['name', 'phone', 'email', 'suburb', 'pest', 'message'].forEach(function (k) {
+          if (data[k] && data[k].trim()) lines.push(k.charAt(0).toUpperCase() + k.slice(1) + ': ' + data[k].trim());
+        });
+        note.querySelector('.mail-app').href = 'mailto:' + f.action.split('/').pop() +
+          '?subject=' + encodeURIComponent(data._subject || 'Quote request') +
+          '&body=' + encodeURIComponent(lines.join('\r\n'));
         note.hidden = false;
+        if (why) {
+          why.textContent = 'Form check: ' + (err && err.name === 'AbortError' ? 'no reply after 15 seconds' : (err && err.message) || 'unknown error');
+          why.hidden = false;
+        }
       }).then(function () {
         clearTimeout(timer);
         btn.removeAttribute('aria-busy');
@@ -182,4 +203,13 @@
       });
     });
   });
+})();
+
+// Hide the floating buttons while a quote form is on screen, so they never cover it
+(function () {
+  var f = document.querySelector('form[action^="https://formsubmit.co/"]');
+  if (!f || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) {
+    document.body.classList.toggle('form-in-view', es[es.length - 1].isIntersecting);
+  }).observe(f);
 })();

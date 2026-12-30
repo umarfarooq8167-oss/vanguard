@@ -408,3 +408,4 @@ input,select,textarea{font-size:16px}
 .jobgrid.mix .wide{grid-column:span 3}
 .jobgrid.mix .wide img{aspect-ratio:3/2}
 @media (max-width:860px){.jobgrid.mix{grid-template-columns:1fr 1fr}.jobgrid.mix figure{grid-column:auto}.jobgrid.mix figure:first-child,.jobgrid.mix .full,.jobgrid.mix .wide{grid-column:1/-1}}
+.form-in-view .qtab,.form-in-view .orb-fixed{display:none}
